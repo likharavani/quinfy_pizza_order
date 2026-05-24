@@ -23,17 +23,16 @@ class OrderPriceCalculator
       pizza_price(item)
     end
   end
+def pizza_price(item)
+  multiplier = config[:size_multipliers][item.size] || 0
+  base_price = config[:pizzas][item.name] || 0
 
-  def pizza_price(item)
-    multiplier = config[:size_multipliers][item.size.to_sym]
-    base_price = config[:pizzas][item.name.to_sym]
-
-    extras_total = item.add_ingredients.sum do |ingredient|
-      config[:ingredients][ingredient.to_sym]
-    end
-
-    ((base_price + extras_total) * multiplier)
+  extras_total = item.add_ingredients.sum do |ingredient|
+    config[:ingredients][ingredient] || 0
   end
+
+  (base_price + extras_total) * multiplier
+end
 
   def promotion_discount
     return 0 if order.promotion_codes.blank?

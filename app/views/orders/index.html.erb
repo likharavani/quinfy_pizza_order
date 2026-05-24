@@ -1,0 +1,72 @@
+<h1>Orders</h1>
+
+<div class="orders-container">
+  <% @orders.each do |order| %>
+    <div class="order-card" id="<%= dom_id(order) %>">
+
+      <div class="order-top">
+        <div class="order-info">
+          <p><strong>ID:</strong> <%= order.external_id %></p>
+
+          <p>
+            <strong>Created:</strong>
+            <%= order.created_at_source.strftime("%B %-d, %Y %H:%M") %>
+          </p>
+
+          <p>
+            <strong>Promotion Codes:</strong>
+            <%= order.promotion_codes.present? ? order.promotion_codes.join(", ") : "-" %>
+          </p>
+
+          <p>
+            <strong>Discount Code:</strong>
+            <%= order.discount_code.presence || "-" %>
+          </p>
+        </div>
+
+        <div class="order-items">
+          <strong>Items:</strong>
+
+          <ul>
+            <% order.order_items.each do |item| %>
+              <li>
+                <%= item.name %> (<%= item.size %>)
+
+                <% if item.add_ingredients.present? %>
+                  <ul>
+                    <li>
+                      Add:
+                      <%= item.add_ingredients.join(", ") %>
+                    </li>
+                  </ul>
+                <% end %>
+
+                <% if item.remove_ingredients.present? %>
+                  <ul>
+                    <li>
+                      Remove:
+                      <%= item.remove_ingredients.join(", ") %>
+                    </li>
+                  </ul>
+                <% end %>
+              </li>
+            <% end %>
+          </ul>
+        </div>
+      </div>
+
+      <div class="order-footer">
+        <p class="price">
+          Total Price:
+          <%= number_to_currency(order.total_price, unit: "€") %>
+        </p>
+
+        <%= button_to "Complete",
+              order_path(order),
+              method: :patch,
+              class: "complete-btn" %>
+      </div>
+
+    </div>
+  <% end %>
+</div>

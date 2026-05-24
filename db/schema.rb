@@ -27,7 +27,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_05_24_143921) do
     t.datetime "created_at_source"
     t.string "discount_code"
     t.string "external_id"
-    t.text "promotion_codes"
+    t.json "promotion_codes", default: []
     t.string "state"
     t.decimal "total_price"
     t.datetime "updated_at", null: false
